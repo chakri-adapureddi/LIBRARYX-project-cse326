@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Contact - LIBRARYX</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <nav class="container nav">
+        <a class="brand" href="index.html"><span class="brand-mark">LX</span> LIBRARYX</a>
+        <div class="nav-links">
+          <a href="about.html">About</a><a class="active" href="contact.html">Contact</a
+          ><a class="btn btn-primary" href="login.html">Sign in</a>
+        </div>
+      </nav>
+    </header>
+    <main>
+      <section class="section">
+        <div class="container grid-3" style="grid-template-columns: 1fr 1fr">
+          <div>
+            <div class="eyebrow">Contact</div>
+            <h1>Library support</h1>
+            <p>
+              This academic application does not send external messages. Use the demonstration form
+              below to see the confirmation workflow.
+            </p>
+          </div>
+          <form class="card" id="contactForm">
+            <div id="message"></div>
+            <div class="field"><label>Name</label><input id="contactName" required /></div>
+            <div class="field">
+              <label>Email</label><input id="contactEmail" type="email" required />
+            </div>
+            <div class="field">
+              <label>Message</label><textarea id="contactMessage" rows="5" required></textarea>
+            </div>
+            <button class="btn btn-primary">Submit contact request</button>
+          </form>
+        </div>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="container copyright">© LIBRARYX Academic Demonstration</div>
+    </footer>
+    <script src="js/storage.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+      contactForm.onsubmit = (e) => {
+        e.preventDefault();
+        message.innerHTML =
+          '<div class="alert alert-success">Your demo contact request was recorded locally. No external email was sent.</div>';
+        contactForm.reset();
+      };
+    </script>
+  </body>
+</html>

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Seat Booking - LIBRARYX</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="index.html"><span class="brand-mark">LX</span> LIBRARYX</a>
+        <a class="side-link" href="student-dashboard.html">▦ Dashboard</a>
+        <a class="side-link active" href="seat-booking.html">▣ Seat booking</a>
+        <a class="side-link" href="resource-booking.html">▤ Resources</a>
+        <a class="side-link" href="my-bookings.html">◷ My bookings</a>
+        <a class="side-link" href="booking-history.html">☷ History</a>
+        <a class="side-link" href="notifications.html">◉ Notifications</a>
+        <a class="side-link" href="profile.html">◎ Profile</a>
+        <a class="side-link" href="settings.html">⚙ Settings</a>
+        <a class="side-link" data-logout href="#">↪ Logout</a>
+      </aside>
+      <main class="main">
+        <header class="main-header">
+          <div>
+            <button class="mobile-sidebar-toggle" data-sidebar-toggle>☰</button
+            ><strong>Seat booking</strong>
+          </div>
+          <div class="avatar">LX</div>
+        </header>
+        <div class="page-content">
+          <div class="page-title"><h1>Choose a study seat</h1></div>
+          <div class="zone-tabs">
+            <button class="zone-tab active" data-zone="ZONE A">ZONE A · Silent</button>
+            <button class="zone-tab" data-zone="ZONE B">ZONE B · Reading</button>
+            <button class="zone-tab" data-zone="ZONE C">ZONE C · Group</button>
+          </div>
+          <div class="grid-3" style="grid-template-columns: 2fr 1fr">
+            <div>
+              <div class="legend">
+                <span
+                  ><i class="dot" style="background: #dcfce7; border: 1px solid #86efac"></i
+                  >Available</span
+                >
+                <span
+                  ><i class="dot" style="background: #c7d2fe; border: 1px solid #4f46e5"></i
+                  >Selected</span
+                >
+                <span
+                  ><i class="dot" style="background: #fee2e2; border: 1px solid #fca5a5"></i
+                  >Reserved</span
+                >
+                <span><i class="dot" style="background: #e5e7eb"></i>Unavailable</span>
+              </div>
+              <div class="seat-map" id="seatMap"></div>
+            </div>
+            <aside class="card">
+              <h3>Reservation details</h3>
+              <div id="seatDetail" class="empty"><strong>No seat selected</strong></div>
+              <div class="field">
+                <label for="bookingDate">Date</label><input id="bookingDate" type="date" />
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="startTime">Start</label><input id="startTime" type="time" />
+                </div>
+                <div class="field">
+                  <label for="endTime">End</label><input id="endTime" type="time" />
+                </div>
+              </div>
+              <button class="btn btn-primary" id="bookSeat" style="width: 100%">
+                Confirm reservation
+              </button>
+            </aside>
+          </div>
+        </div>
+      </main>
+    </div>
+    <script src="js/storage.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/seats.js"></script>
+  </body>
+</html>

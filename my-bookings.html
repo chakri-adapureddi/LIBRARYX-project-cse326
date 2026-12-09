@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>My Bookings - LIBRARYX</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="index.html"><span class="brand-mark">LX</span> LIBRARYX</a
+        ><a class="side-link" href="student-dashboard.html">▦ Dashboard</a
+        ><a class="side-link" href="seat-booking.html">▣ Seat booking</a
+        ><a class="side-link" href="resource-booking.html">▤ Resources</a
+        ><a class="side-link active" href="my-bookings.html">◷ My bookings</a
+        ><a class="side-link" href="booking-history.html">☷ History</a
+        ><a class="side-link" href="notifications.html">◉ Notifications</a
+        ><a class="side-link" href="profile.html">◎ Profile</a
+        ><a class="side-link" href="settings.html">⚙ Settings</a
+        ><a class="side-link" data-logout href="#">↪ Logout</a>
+      </aside>
+      <main class="main">
+        <header class="main-header">
+          <div>
+            <button class="mobile-sidebar-toggle" data-sidebar-toggle>☰</button
+            ><strong>My bookings</strong>
+          </div>
+          <div class="avatar">LX</div>
+        </header>
+        <div class="page-content">
+          <div class="page-title">
+            <h1>Upcoming bookings</h1>
+            <a class="btn btn-primary" href="seat-booking.html">New booking</a>
+          </div>
+          <div class="toolbar">
+            <input id="search" placeholder="Search bookings" /><select id="statusFilter">
+              <option value="">All statuses</option>
+              <option>Confirmed</option>
+              <option>Active</option></select
+            ><input id="dateFilter" type="date" />
+          </div>
+          <div id="bookingsTable"></div>
+        </div>
+      </main>
+    </div>
+    <div id="modalRoot"></div>
+    <script src="js/storage.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/bookings.js"></script>
+  </body>
+</html>

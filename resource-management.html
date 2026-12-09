@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Resource Management - LIBRARYX</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="index.html"><span class="brand-mark">LX</span> LIBRARYX</a
+        ><a class="side-link" href="admin-dashboard.html">▦ Dashboard</a
+        ><a class="side-link" href="seat-management.html">▣ Seats</a
+        ><a class="side-link active" href="resource-management.html">▤ Resources</a
+        ><a class="side-link" href="booking-management.html">◷ Bookings</a
+        ><a class="side-link" href="student-management.html">◎ Students</a
+        ><a class="side-link" href="analytics.html">▥ Analytics</a
+        ><a class="side-link" href="reports.html">☷ Reports</a
+        ><a class="side-link" data-logout href="#">↪ Logout</a>
+      </aside>
+      <main class="main">
+        <header class="main-header">
+          <div>
+            <button class="mobile-sidebar-toggle" data-sidebar-toggle>☰</button
+            ><strong>Resource management</strong>
+          </div>
+          <div class="avatar">AD</div>
+        </header>
+        <div class="page-content">
+          <div class="page-title">
+            <h1>Library resources</h1>
+            <button class="btn btn-primary" id="addResource">Add resource</button>
+          </div>
+          <div class="toolbar"><input id="resourceSearch" placeholder="Search resources" /></div>
+          <div class="card" id="resourceTable"></div>
+        </div>
+      </main>
+    </div>
+    <div id="modalRoot"></div>
+    <script src="js/storage.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/admin.js"></script>
+  </body>
+</html>

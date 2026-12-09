@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Profile - LIBRARYX</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="index.html"><span class="brand-mark">LX</span> LIBRARYX</a
+        ><a class="side-link" href="student-dashboard.html">▦ Dashboard</a
+        ><a class="side-link" href="seat-booking.html">▣ Seat booking</a
+        ><a class="side-link" href="resource-booking.html">▤ Resources</a
+        ><a class="side-link" href="my-bookings.html">◷ My bookings</a
+        ><a class="side-link" href="booking-history.html">☷ History</a
+        ><a class="side-link" href="notifications.html">◉ Notifications</a
+        ><a class="side-link active" href="profile.html">◎ Profile</a
+        ><a class="side-link" href="settings.html">⚙ Settings</a
+        ><a class="side-link" data-logout href="#">↪ Logout</a>
+      </aside>
+      <main class="main">
+        <header class="main-header">
+          <div>
+            <button class="mobile-sidebar-toggle" data-sidebar-toggle>☰</button
+            ><strong>Profile</strong>
+          </div>
+          <div class="avatar" id="profileAvatar">LX</div>
+        </header>
+        <div class="page-content">
+          <div class="page-title"><h1>My profile</h1></div>
+          <div class="grid-3" style="grid-template-columns: 250px 1fr">
+            <div class="card" style="text-align: center">
+              <div
+                class="avatar"
+                id="profileAvatar2"
+                style="width: 80px; height: 80px; margin: 0 auto 12px; font-size: 28px"
+              >
+                LX
+              </div>
+              <h3 id="profileName"></h3>
+              <p id="profileReg"></p>
+              <p><strong id="bookingCount">0</strong> bookings</p>
+              <p>Member since <span id="createdAt"></span></p>
+            </div>
+            <form class="card" id="profileForm">
+              <div id="message"></div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="fullName">Full name</label><input id="fullName" required />
+                </div>
+                <div class="field">
+                  <label for="registrationNumber">Registration number</label
+                  ><input id="registrationNumber" required />
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="email">Email</label><input id="email" type="email" required />
+                </div>
+                <div class="field">
+                  <label for="phone">Phone</label><input id="phone" required />
+                </div>
+              </div>
+              <button class="btn btn-primary">Save changes</button>
+            </form>
+          </div>
+        </div>
+      </main>
+    </div>
+    <script src="js/storage.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/profile.js"></script>
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        const s = LibraryApp.session(),
+          u = (LibraryStorage.get('users') || []).find((x) => x.id === s?.id) || s;
+        if (u) {
+          profileAvatar2.textContent = LibraryApp.initials(u.name);
+        }
+      });
+    </script>
+  </body>
+</html>

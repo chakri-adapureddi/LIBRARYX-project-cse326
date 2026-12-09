@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Student Dashboard - LIBRARYX</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="index.html"><span class="brand-mark">LX</span> LIBRARYX</a
+        ><a class="side-link active" href="student-dashboard.html">▦ Dashboard</a
+        ><a class="side-link" href="seat-booking.html">▣ Seat booking</a
+        ><a class="side-link" href="resource-booking.html">▤ Resources</a
+        ><a class="side-link" href="my-bookings.html">◷ My bookings</a
+        ><a class="side-link" href="booking-history.html">☷ History</a
+        ><a class="side-link" href="notifications.html">◉ Notifications</a
+        ><a class="side-link" href="profile.html">◎ Profile</a
+        ><a class="side-link" href="settings.html">⚙ Settings</a
+        ><a class="side-link" href="help.html">? Help</a
+        ><a class="side-link" data-logout href="#">↪ Logout</a>
+      </aside>
+      <main class="main">
+        <header class="main-header">
+          <div>
+            <button class="mobile-sidebar-toggle" data-sidebar-toggle>☰</button
+            ><strong>Student portal</strong>
+          </div>
+          <div class="profile-menu">
+            <div class="avatar" id="avatar">LX</div>
+            <strong id="userName"></strong>
+          </div>
+        </header>
+        <div class="page-content">
+          <div class="page-title">
+            <div>
+              <h1 id="greeting">Welcome</h1>
+              <p id="dateText"></p>
+            </div>
+            <a class="btn btn-primary" href="seat-booking.html">Book a seat</a>
+          </div>
+          <div class="stats-grid" id="stats"></div>
+          <div class="grid-3" style="margin-top: 20px">
+            <div class="card">
+              <h3>Next reservation</h3>
+              <div id="nextBooking"></div>
+            </div>
+            <div class="card">
+              <h3>Recent activities</h3>
+              <div id="activity"></div>
+            </div>
+            <div class="card">
+              <h3>Notifications</h3>
+              <div id="notificationPreview"></div>
+            </div>
+          </div>
+          <h2 style="margin-top: 28px">Library zone availability</h2>
+          <div class="grid-3" id="zoneAvailability"></div>
+        </div>
+      </main>
+    </div>
+    <script src="js/storage.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/dashboard.js"></script>
+  </body>
+</html>

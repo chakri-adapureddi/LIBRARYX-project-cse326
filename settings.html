@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Settings - LIBRARYX</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="index.html"><span class="brand-mark">LX</span> LIBRARYX</a
+        ><a class="side-link" href="student-dashboard.html">▦ Dashboard</a
+        ><a class="side-link" href="seat-booking.html">▣ Seat booking</a
+        ><a class="side-link" href="resource-booking.html">▤ Resources</a
+        ><a class="side-link" href="my-bookings.html">◷ My bookings</a
+        ><a class="side-link" href="booking-history.html">☷ History</a
+        ><a class="side-link" href="notifications.html">◉ Notifications</a
+        ><a class="side-link" href="profile.html">◎ Profile</a
+        ><a class="side-link active" href="settings.html">⚙ Settings</a
+        ><a class="side-link" data-logout href="#">↪ Logout</a>
+      </aside>
+      <main class="main">
+        <header class="main-header">
+          <div>
+            <button class="mobile-sidebar-toggle" data-sidebar-toggle>☰</button
+            ><strong>Settings</strong>
+          </div>
+          <div class="avatar">LX</div>
+        </header>
+        <div class="page-content">
+          <div class="page-title"><h1>Application settings</h1></div>
+          <form class="card" id="settingsForm" style="max-width: 680px">
+            <div id="message"></div>
+            <div class="field">
+              <label for="theme">Theme</label
+              ><select id="theme">
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+              </select>
+            </div>
+            <div class="field">
+              <label
+                ><input id="notificationsPref" type="checkbox" /> Enable in-app notifications</label
+              >
+            </div>
+            <div class="field">
+              <label><input id="compact" type="checkbox" /> Compact interface preference</label>
+            </div>
+            <button class="btn btn-primary">Save settings</button>
+          </form>
+          <div class="card" style="max-width: 680px; margin-top: 16px">
+            <h3>Data management</h3>
+            <p>
+              LIBRARYX stores academic demonstration data in browser LocalStorage. The optional
+              reset removes this browser's demo records only.
+            </p>
+            <button class="btn btn-danger" id="resetDemo">Reset demo data</button>
+          </div>
+        </div>
+      </main>
+    </div>
+    <script src="js/storage.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/settings.js"></script>
+  </body>
+</html>

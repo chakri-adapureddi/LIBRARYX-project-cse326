@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>LIBRARYX - Smart Library Booking</title>
+    <meta name="description" content="Smart library seat and resource booking system" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <nav class="container nav">
+        <a class="brand" href="index.html"><span class="brand-mark">LX</span> LIBRARYX</a
+        ><button
+          class="menu-toggle"
+          aria-label="Open navigation"
+          onclick="document.querySelector('.nav-links').classList.toggle('open')"
+        >
+          ☰
+        </button>
+        <div class="nav-links">
+          <a href="#features">Features</a><a href="#how">How it works</a
+          ><a href="pricing.html">Pricing</a><a href="about.html">About</a
+          ><a href="contact.html">Contact</a><a class="btn btn-ghost" href="login.html">Sign in</a
+          ><a class="btn btn-primary" href="register.html">Get started</a>
+        </div>
+      </nav>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <div class="eyebrow">Smart campus reservations</div>
+            <h1>Find Your Space.<br />Reserve Your Time.</h1>
+            <p>
+              Discover available library seats and resources, reserve in seconds, and study smarter
+              with LIBRARYX.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="register.html">Create student account</a
+              ><a class="btn btn-secondary" href="login.html">View student demo</a>
+            </div>
+          </div>
+          <div class="hero-card">
+            <div class="section-heading" style="margin-bottom: 14px; text-align: left">
+              <h3>Live seat preview</h3>
+              <p>Interactive sample layout</p>
+            </div>
+            <div class="mini-map" id="previewMap"></div>
+          </div>
+        </div>
+      </section>
+      <section class="section" id="problem">
+        <div class="container grid-3">
+          <div class="card">
+            <h3>The problem</h3>
+            <p>
+              Manual reservations create queues, seat uncertainty and avoidable booking conflicts.
+            </p>
+          </div>
+          <div class="card">
+            <h3>The solution</h3>
+            <p>
+              A clear digital workspace for students to check, reserve and manage library resources.
+            </p>
+          </div>
+          <div class="card">
+            <h3>The result</h3>
+            <p>Better utilization, fewer conflicts and a smoother study experience.</p>
+          </div>
+        </div>
+      </section>
+      <section class="section section-muted" id="features">
+        <div class="container">
+          <div class="section-heading">
+            <div class="eyebrow">Core features</div>
+            <h2>Everything needed for a smarter library</h2>
+          </div>
+          <div class="grid-3">
+            <article class="card feature-card">
+              <div class="icon">▦</div>
+              <h3>Interactive seat map</h3>
+              <p>Explore three zones and reserve available seats for a selected date and time.</p>
+            </article>
+            <article class="card feature-card">
+              <div class="icon">◫</div>
+              <h3>Resource booking</h3>
+              <p>Reserve rooms and computers with overlap and capacity controls.</p>
+            </article>
+            <article class="card feature-card">
+              <div class="icon">↗</div>
+              <h3>Booking history</h3>
+              <p>Search, filter and manage confirmed, completed, cancelled and expired records.</p>
+            </article>
+            <article class="card feature-card">
+              <div class="icon">▤</div>
+              <h3>Real analytics</h3>
+              <p>Administrators see metrics calculated from actual application records.</p>
+            </article>
+            <article class="card feature-card">
+              <div class="icon">♢</div>
+              <h3>Notifications</h3>
+              <p>Receive in-app confirmations, cancellation updates and account alerts.</p>
+            </article>
+            <article class="card feature-card">
+              <div class="icon">◎</div>
+              <h3>Role-based access</h3>
+              <p>Separate student and administrator experiences protect relevant workflows.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="section" id="how">
+        <div class="container">
+          <div class="section-heading">
+            <div class="eyebrow">How it works</div>
+            <h2>Reserve a seat in three steps</h2>
+          </div>
+          <div class="grid-3 steps">
+            <div class="step">
+              <h3>Find a zone</h3>
+              <p>Choose silent, reading or group study space.</p>
+            </div>
+            <div class="step">
+              <h3>Select a time</h3>
+              <p>Pick a date and time slot that has availability.</p>
+            </div>
+            <div class="step">
+              <h3>Confirm booking</h3>
+              <p>Review the reservation and receive an in-app notification.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="section section-muted">
+        <div class="container">
+          <div class="section-heading">
+            <div class="eyebrow">Library zones</div>
+            <h2>Designed for every study style</h2>
+          </div>
+          <div class="grid-3">
+            <div class="card">
+              <h3>ZONE A</h3>
+              <h4>Silent Study Area</h4>
+              <p>24 focused individual desks.</p>
+            </div>
+            <div class="card">
+              <h3>ZONE B</h3>
+              <h4>General Reading Area</h4>
+              <p>24 comfortable reading desks.</p>
+            </div>
+            <div class="card">
+              <h3>ZONE C</h3>
+              <h4>Group Study Area</h4>
+              <p>24 collaborative and team desks.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="section">
+        <div class="container">
+          <div class="section-heading">
+            <div class="eyebrow">Application snapshot</div>
+            <h2>Demo figures</h2>
+            <p>
+              These figures represent the initialized academic demo, not external institutional
+              data.
+            </p>
+          </div>
+          <div class="stats-grid">
+            <div class="card stat"><strong>72</strong><span>Configured seats</span></div>
+            <div class="card stat"><strong>3</strong><span>Study zones</span></div>
+            <div class="card stat"><strong>4</strong><span>Demo resources</span></div>
+            <div class="card stat"><strong>2</strong><span>Role experiences</span></div>
+          </div>
+        </div>
+      </section>
+      <section class="section section-muted faq" id="faq">
+        <div class="container">
+          <div class="section-heading"><h2>Frequently asked questions</h2></div>
+          <details open>
+            <summary>Is this connected to a real library database?</summary>
+            <p>
+              No. This academic demo stores records locally in the browser for demonstration and
+              evaluation.
+            </p>
+          </details>
+          <details>
+            <summary>Can two students reserve the same seat at once?</summary>
+            <p>
+              No. The overlap engine rejects conflicting reservations for the same seat and date.
+            </p>
+          </details>
+          <details>
+            <summary>Is the authentication production-grade?</summary>
+            <p>No. Password hashing and role checks are academic frontend protections only.</p>
+          </details>
+        </div>
+      </section>
+      <section class="section">
+        <div class="container grid-3">
+          <div>
+            <div class="eyebrow">Student benefits</div>
+            <h2>Plan less. Study more.</h2>
+          </div>
+          <div class="card">
+            <h3>Always know availability</h3>
+            <p>View seats and resources by date and time.</p>
+          </div>
+          <div class="card">
+            <h3>Manage every booking</h3>
+            <p>Cancel eligible reservations and review history.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="container footer-grid">
+        <div>
+          <div class="brand" style="color: white"><span class="brand-mark">LX</span> LIBRARYX</div>
+          <p>Find Your Space. Reserve Your Time. Study Smarter.</p>
+        </div>
+        <div>
+          <strong>Product</strong><a href="#features">Features</a><a href="pricing.html">Pricing</a
+          ><a href="help.html">Help</a>
+        </div>
+        <div>
+          <strong>Account</strong><a href="login.html">Student login</a
+          ><a href="register.html">Register</a><a href="admin-login.html">Administrator</a>
+        </div>
+      </div>
+      <div class="container copyright">
+        © <span id="year"></span> LIBRARYX Academic Demonstration
+      </div>
+    </footer>
+    <script src="js/storage.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+      for (let i = 0; i < 48; i++) {
+        const d = document.createElement('div');
+        d.className =
+          'seat-preview' + (i % 11 === 0 ? ' reserved' : '') + (i % 9 === 0 ? ' group' : '');
+        document.getElementById('previewMap').appendChild(d);
+      }
+      document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>

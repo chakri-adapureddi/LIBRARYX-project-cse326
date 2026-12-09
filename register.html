@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Student Registration - LIBRARYX</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body class="auth-page">
+    <aside class="auth-visual">
+      <a class="brand" href="index.html"><span class="brand-mark">LX</span> LIBRARYX</a>
+      <h1>Create your account</h1>
+      <p>Join LIBRARYX and reserve the space you need.</p>
+    </aside>
+    <main class="auth-box">
+      <form class="auth-card" id="registerForm">
+        <a class="brand" href="index.html"><span class="brand-mark">LX</span> LIBRARYX</a>
+        <h2>Student registration</h2>
+        <div id="message"></div>
+        <div class="field-row">
+          <div class="field"><label for="name">Full name</label><input id="name" required /></div>
+          <div class="field">
+            <label for="reg">Registration number</label><input id="reg" required />
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="email">Email</label><input id="email" type="email" required />
+          </div>
+          <div class="field">
+            <label for="phone">Phone number</label><input id="phone" required />
+          </div>
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="password-wrap">
+            <input id="password" type="password" minlength="8" required /><button
+              type="button"
+              class="password-toggle"
+              aria-label="Show password"
+            >
+              ◉
+            </button>
+          </div>
+          <div class="strength"><span id="strengthBar"></span></div>
+          <small id="strengthText"></small>
+        </div>
+        <div class="field">
+          <label for="confirm">Confirm password</label
+          ><input id="confirm" type="password" minlength="8" required />
+        </div>
+        <button type="button" id="registerSubmit" class="btn btn-primary" style="width: 100%">
+          Create account
+        </button>
+        <p style="text-align: center">
+          Already registered? <a href="login.html" style="color: var(--primary)">Sign in</a>
+        </p>
+      </form>
+    </main>
+    <script src="js/storage.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+      const registerPassword = document.getElementById('password'),
+        registerConfirm = document.getElementById('confirm'),
+        registerMessage = document.getElementById('message');
+      document.querySelector('.password-toggle').onclick = () => {
+        registerPassword.type = registerPassword.type === 'password' ? 'text' : 'password';
+      };
+      registerPassword.oninput = () => {
+        const s = LibraryAuth.strength(registerPassword.value);
+        document.getElementById('strengthBar').style.width = s.width + '%';
+        document.getElementById('strengthBar').style.background =
+          s.score >= 4 ? '#16a34a' : s.score >= 3 ? '#f59e0b' : '#dc2626';
+        document.getElementById('strengthText').textContent = s.label;
+      };
+      async function submitRegistration() {
+        if (registerPassword.value !== registerConfirm.value) {
+          registerMessage.innerHTML =
+            '<div class="alert alert-error">Passwords do not match.</div>';
+          return;
+        }
+        const r = await LibraryAuth.register({
+          name: document.getElementById('name').value.trim(),
+          registrationNumber: document.getElementById('reg').value.trim(),
+          email: document.getElementById('email').value.trim(),
+          phone: document.getElementById('phone').value.trim(),
+          password: registerPassword.value,
+        });
+        if (r.ok) {
+          registerMessage.innerHTML =
+            '<div class="alert alert-success">Account created successfully.</div>';
+          setTimeout(() => (location.href = 'student-dashboard.html'), 500);
+        } else registerMessage.innerHTML = '<div class="alert alert-error">' + r.message + '</div>';
+      }
+      document.getElementById('registerSubmit').onclick = submitRegistration;
+      document.getElementById('registerForm').onkeypress = (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          submitRegistration();
+        }
+      };
+    </script>
+  </body>
+</html>
